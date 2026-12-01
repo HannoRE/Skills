@@ -47,6 +47,21 @@ Ein Modell kann unter mehreren `model_name`-Einträgen laufen, die auf dieselbe 
 
 Ein Upstream-Fehler wie "model not found", der über LiteLLM durchgereicht wird, bedeutet nicht zwingend ein LiteLLM-Problem — zuerst prüfen, ob der dahinterliegende Provider (bei einem `custom_openai`-Deployment z. B. ein extern gehosteter Chat-Dienst) seinen eigenen Modell-Katalog geändert hat.
 
+## Keys und Teams: Konvention und Fallen
+
+- Jeder echte Key gehört zu einem Team und trägt selbst nichts: `models` nur `["all-team-models"]`, kein Budget, kein Limit, keine eigene `object_permission`. Budget, Modelle und Limits liegen am Team, jedes Team hat ein Budget (Standard `30d`). Namen in Title-Case mit Bindestrichen (`Actual-Budget`, `Phone-Gateway-STT`).
+- **Nie `models: []` setzen:** Eine leere Liste am Key heißt „alle Modelle des Proxys“, nicht „nur die des Teams“. `["all-team-models"]` ist die richtige Form (`null` lehnt die API ab).
+- Leere Key-Level-`object_permission` lässt sich über die API nicht entfernen (`/key/update` mit `null` ändert nichts). Weg: in der DB `object_permission_id` am Key auf `NULL` setzen und die verwaiste Zeile in `LiteLLM_ObjectPermissionTable` löschen, nur wenn weder Team noch Key noch Nutzer sie referenzieren.
+- Ein Key mit `user_id` kann nur einem Team zugewiesen werden, in dem dieser Nutzer Mitglied ist (sonst 403 „not a member“). Gewöhnliche Service-Teams brauchen den Admin-Nutzer **nicht** als Mitglied: Seine persönliche OAuth-Sitzung sieht sonst die Vereinigung aller Team-Rechte.
+- Jede Anmeldung in der Oberfläche legt einen Key im Team `litellm-dashboard` mit 1 Tag Laufzeit an. Sie sammeln sich in der DB (die Key-Liste der API zeigt sie nicht) und lassen sich gefahrlos per `/key/delete` mit den Token-Hashes entfernen.
+- `/team/list` zeigt `object_permission` oft als `null`, obwohl Rechte existieren; vor Änderungen `/team/info` lesen.
+
+## Guardrails
+
+- Eigene Guardrails (`CustomGuardrail`) erscheinen nur im Guardrails-Monitor, wenn sie selbst protokollieren: `@log_guardrail_information` auf dem Hook, `records_own_guardrail_information = True` und bei erlaubten Aufrufen ein expliziter Aufruf von `add_standard_logging_guardrail_information_to_request_data(...)`. Sonst läuft der Schutz unsichtbar.
+- Für MCP-Aufrufe muss `mode: pre_mcp_call` und `default_on: true` gesetzt sein. Team- oder Key-Guardrails per Oberfläche sind Enterprise.
+- Container-Neustart kann auf einem belasteten Host Minuten dauern; `docker inspect` meldet kurz noch „healthy“ vom alten Container, auf `StartedAt` achten.
+
 ## Zugriffsweg (agentenabhängig)
 
 - Claude Code: MCP-Tools `litellm_manage-*` zuerst versuchen; bei Team-Fragen oder MCP-Schema-Lücken auf den direkten `curl`-Weg über SSH/Bash wechseln.
