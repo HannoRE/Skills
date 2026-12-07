@@ -25,6 +25,7 @@ Eine Überschrift pro Aufgabe, darunter eine Überschrift pro Teilaufgabe nach d
 
 - **Standard:** Text in `.md`, Code in `.py`. Ist es nur wenig Text, kommt er als Kommentar in die `.py`.
 - Wird ein Jupyter Notebook verlangt, wird das Notebook aus `.py` bzw. `.md` konvertiert (z. B. mit jupytext) und nicht von Hand gepflegt.
+- **Das Moodle-Original bleibt im Blattordner, nie überschreiben.** Wird ein Notebook abgegeben, entsteht die Abgabe als eigene Datei daneben (`BlattN.ipynb`, aufgebaut aus dem Original und `blattN.py`; Rechnen und Ausführen in einer Python-Umgebung im Scratchpad). Neben dem Original liegen dann Original, Abgabe und die Quelle `blattN.py`. Die Abgabe wird vor dem Ablegen einmal frisch von oben nach unten ausgeführt (keine Fehler, alle Zellen gelaufen).
 - Manchmal schreibt Hanno die Lösung per Hand direkt als PDF. Dann braucht es keine Hauptdatei; höchstens Hilfsrechnungen als `.py`.
 - Eine andere Ansage von Hanno oder die `CLAUDE.md` des Fachs hat Vorrang.
 - Alle Dateien in Hannos Stil (siehe „Fächer mit Python-Code“ und die `CLAUDE.md` des Fachs), nicht in Claudes Standardstil.
