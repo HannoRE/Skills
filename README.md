@@ -23,6 +23,8 @@ Drei Klones hängen an diesem Repo (Marvin nativ, Hetzner sekundär, Claude via 
 
 ## Geteilte Skills
 
+- `archiv-und-ablage` – Ablage-Konvention (Jahresordner, Dateizahl entscheidet Datei oder Ordner), Chat-Anhänge sichern, Archiv durchsuchen, Dropbox-Zugriff
+- `deutsche-md-patch` – deutsche Markdown-Dateien patchen und das Ergebnis prüfen
 - `tagebuch-hanno` – Tagebuch-Workflow
 - `obsidian-vault-pflege` – Obsidian-Vault-Konventionen
 - `ssh-gateway` – SSH-Zugriff direkt per Tailscale mit Tresor-Keys
