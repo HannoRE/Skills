@@ -5,6 +5,8 @@ description: Skills in diesem Repo sicher anlegen, ändern und pflegen.
 
 # Skill-Pflege
 
+**Erst lesen, dann handeln.** Eine Regel, die in einem Skill steht, das nie geöffnet wurde, existiert für die Ausführung nicht — die `description` in der Skill-Liste ist kein Ersatz für den Body. Bei Ablage-, Kalender-, Mail- und Studienthemen also `skill_view` auf den passenden Skill, bevor Datei oder Termin entstehen. Und weil dieses Repo öffentlich ist: vor jedem Commit den Redaktions-Check unten, auch wenn die Änderung harmlos wirkt.
+
 Dieses Repo (`HannoRE/Skills` auf GitHub, alleinige Quelle — kein Gitea-Spiegel mehr) ist **öffentlich**. Beide Agenten — Claude und Hermes — lesen und schreiben dieselbe Skill-Liste, aber über unterschiedliche Mechanismen. Dieser Skill hält beide Seiten synchron.
 
 **Nur für geteilte Skills.** Beide Agenten dürfen zusätzlich eigene, rein agentenspezifische Skills in ihrem jeweiligen nativen Bereich behalten (z. B. Hermes' eigene devops/gaming/creative-Skills unter `~/.hermes/skills/`, oder Claude-spezifische Skills aus anderen Marketplaces) — die müssen nicht hierher. Hierher gehört nur, was beide potenziell brauchen oder verstehen können.

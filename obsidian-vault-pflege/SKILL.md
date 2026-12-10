@@ -5,6 +5,16 @@ description: "Obsidian-Vault pflegen: Struktur, Stil, sicheres Schreiben."
 
 # Obsidian – Vault-Pflege
 
+## Ablage-Vorprüfung (Pflicht, bevor eine Datei entsteht)
+
+Gilt für Archiv und Vault. Drei Zeilen, die drei Korrekturrunden ersetzen:
+
+1. Nachbarn ansehen: `ls -1p ~/Dropbox/Archiv/$(date +%Y) | grep "^$(date +%y%m)" | tail -10` — liegen dort Ordner oder flache Dateien, wie heißt der Namensanfang?
+2. Dateizahl bestimmen: **eine Datei → flach** in `Archiv/JJJJ/JJMMDD <Titel>.<ext>`, die gleichnamige `.md` daneben. **Zwei oder mehr Dateien desselben Vorgangs → Ordner** `Archiv/JJJJ/JJMMDD <Titel>/`, die `.md` darin und mit demselben Namensanfang wie der Ordner (`README.md` nur bei Code-Projekten).
+3. Nie eine Datei direkt unter `Archiv/` — dort liegen nur Jahresordner und fünf Altbestände. Ein thematischer Sammelordner neben der Jahresstruktur ist derselbe Fehler.
+
+Verbindlich ist `Zuhause/Obsidian/Ressourcen/Server/Dropbox Ordnerstruktur.md`, Abschnitt `Archiv`. Die Prüfung gilt, weil die Ablage das ist, was geprüft wird — nicht die Formulierung im Chat.
+
 Vault-Wurzel: `Dropbox/Zuhause/Obsidian/`. Persönliche Notizen liegen in `Notizen.md`; alles, was
 dauerhaft bleiben soll, ist in die PARA-Light-Kategorien einsortiert: `Persönlich/`
 (Konstanten + Sammlungen), `Projekte/` (aktive Vorhaben), `Ressourcen/` (reines Nachschlagewerk,
