@@ -58,7 +58,7 @@ Zwei Folgen daraus: **Eine Erfolgsmeldung der API ist kein Beleg für den Kalend
 
 Vor jeder Antwort mit Terminbezug gegen den ZURÜCKGELESENEN Termin prüfen, nicht gegen die eigene Absicht. Ein Fehlschlag heißt: korrigieren, bevor der Chat etwas bestätigt.
 
-1. `reminders` == 15 — **oder** im selben Antwortabsatz steht ein benannter Anfahrtsweg (andere Stadt / Fahrtdauer). „Vorlauf zum Essen/Einlass“ zählt nicht.
+1. `reminders` == 15 — **oder**, wenn nicht, steht im selben Antwortabsatz eine **gemessene** Tür—zu—Tür-Zeit mit Quelle (`navigation_maps_route` / `navigation_db_timetables_departures`). Ein bloßer Ortsname, „andere Stadt" oder eine Schätzung zählt nicht; ohne Messung zurück auf 15. „Vorlauf zum Essen/Einlass“ zählt nie.
 2. `location` gesetzt, sobald der Ort bekannt ist — fehlt er, obwohl die Quelle ihn nennt, ist das ein Bug, kein Schönheitsfehler.
 3. Gespeicherter Offset `+01:00`/`+02:00` (naive Zeit + `tz: "Europe/Berlin"`), nie `+00:00`.
 4. **Titel ohne Uhrzeit, ohne Klammer-Orte und ohne Personen** — vollständige Regel und Ausnahmen unter „Titel-Konventionen“; das `?` am Titelende ist die einzige erlaubte Markierung.
